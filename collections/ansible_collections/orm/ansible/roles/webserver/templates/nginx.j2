@@ -18,6 +18,8 @@ server {
     ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
     {% endif %}
 
+    client_max_body_size 10M;  # Increase limit to 10MB
+
     access_log /var/log/po_app_access.log;
     error_log /var/log/po_app_error.log;
 

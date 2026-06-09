@@ -1,6 +1,6 @@
 server {
     listen 80;
-    server_name _;
+    server_name *.justindeffenbaugh.com;
 
     {% if ssl_cert_path %}
     location / {
@@ -10,7 +10,7 @@ server {
 }
 server {
     listen 443 ssl;
-    server_name _;
+    server_name *.justindeffenbaugh.com;
 
     ssl_certificate {{ ssl_cert_path }};
     ssl_certificate_key {{ ssl_key_path }};
@@ -25,7 +25,7 @@ server {
 
     location / {
         # forward application requests to the gunicorn server
-        proxy_pass http://localhost:8000;
+        proxy_pass http://127.0.0.1:8000;
         proxy_redirect off;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;

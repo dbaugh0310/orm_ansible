@@ -7,6 +7,7 @@
 - name: Setup cron job
   ansible.builtin.cron:
     name: "backup static"
+    user: "{{ flask_user }}"
     minute: "0"
     hour: "2"
     job: "/bin/bash {{ flask_root }}/static_backup.sh" 
